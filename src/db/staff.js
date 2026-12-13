@@ -1,13 +1,15 @@
 // FIXED STAFF ACCOUNTS: the 4 admins and 4 gate guards the system starts with.
 //   npm run db:staff                      (reads ./staff-accounts.json)
 //   npm run db:staff -- path/to/file.json
+//   npm run db:staff -- --reset-passwords    (also sets the file's passwords on existing accounts)
 //
 // Run it ONCE from your own PC against the real database (Supabase), right after `npm run db:migrate`.
 // The file holds real passwords, so it is in .gitignore: never commit it, never send it in a chat.
 // Delete it (or move it to a password manager) after the run. Copy staff-accounts.example.json to start.
 //
 // Safe to run again: accounts that already exist (same email, same role) are left exactly as they
-// are, so passwords people changed are not overwritten. It never deletes or changes anything else.
+// are, so passwords people changed are not overwritten. With --reset-passwords, only their password
+// is replaced by the one in the file. It never deletes or changes anything else.
 // [DB REVIEW 2026-12-13: new script for the fixed admin and guard accounts]
 import { readFile } from 'node:fs/promises';
 import bcrypt from 'bcryptjs';
@@ -19,11 +21,12 @@ import { email, schoolId } from '../validators/auth.schemas.js';
 import { contactNumber, personName } from '../validators/common.schemas.js';
 import { pool, users } from './index.js';
 
-// Strong passwords only: these accounts can approve stickers and record every car.
+// Long passwords only: these accounts can approve stickers and record every car.
+// (Owner's decision 2026-12-13: symbols optional for staff, so testing passwords stay easy to type.)
 const password = z.string()
   .min(STAFF_PASSWORD_MIN_LENGTH, `Use at least ${STAFF_PASSWORD_MIN_LENGTH} characters.`)
   .max(72, 'Use 72 characters or fewer.')
-  .refine((v) => /[A-Za-z]/.test(v) && /\d/.test(v) && /[^A-Za-z0-9]/.test(v), 'Use letters, numbers and a symbol.');
+  .refine((v) => /[A-Za-z]/.test(v) && /\d/.test(v), 'Use letters and numbers.');
 
 const person = z.object({
   firstName: personName,
@@ -48,11 +51,19 @@ const fileSchema = z.object({
   }
 });
 
+const resetPasswords = process.argv.includes('--reset-passwords');
+
 async function ensure(role, p, verifiedBy) {
   const existing = await users.findByEmail(p.email);
   if (existing) {
     if (existing.role !== role) {
       throw new Error(`${p.email} already exists as a ${existing.role}, not a ${role}. Fix the file or the account first.`);
+    }
+    if (resetPasswords) {
+      await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2 AND role = $3',
+        [await bcrypt.hash(p.password, BCRYPT_COST), existing.id, role]);
+      console.log(`  ~ ${role} ${p.email} password reset`);
+      return existing;
     }
     console.log(`  = ${role} ${p.email} already exists (left unchanged)`);
     return existing;
@@ -77,7 +88,7 @@ async function ensure(role, p, verifiedBy) {
 }
 
 try {
-  const file = process.argv[2] || 'staff-accounts.json';
+  const file = process.argv.slice(2).find((a) => !a.startsWith('--')) || 'staff-accounts.json';
   const raw = JSON.parse(await readFile(file, 'utf8'));
   const parsed = fileSchema.safeParse(raw);
   if (!parsed.success) {
