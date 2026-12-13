@@ -207,7 +207,7 @@ export async function updateVehicle(actor, id, patch) {
     }
   }
 
-  const entries = Object.entries(patch).filter(([key, value]) => key in UPDATABLE && value !== undefined);
+  const entries = Object.entries(patch).filter(([key, value]) => Object.hasOwn(UPDATABLE, key) && value !== undefined);
   if (entries.length === 0) return toVehicle(current, { withOwner: isAdmin(actor) });
 
   const sets = entries.map(([key], i) => `${UPDATABLE[key]} = $${i + 2}`).join(', ');
