@@ -144,7 +144,7 @@ export const users = {
   },
   async update(id, patch) {
     if (!isUuid(id)) return null;
-    const entries = Object.entries(patch).filter(([key]) => key in UPDATABLE);
+    const entries = Object.entries(patch).filter(([key]) => Object.hasOwn(UPDATABLE, key));
     if (entries.length === 0) return users.findById(id);
     const values = entries.map(([key, value]) => {
       if (key === 'email') return value.toLowerCase();
@@ -227,7 +227,7 @@ export const vehicles = {
   },
   async update(id, patch) {
     if (!isUuid(id)) return null;
-    const entries = Object.entries(patch).filter(([key]) => key in VEHICLE_UPDATABLE);
+    const entries = Object.entries(patch).filter(([key]) => Object.hasOwn(VEHICLE_UPDATABLE, key));
     if (entries.length === 0) return vehicles.findById(id);
     const values = entries.map(([key, value]) => (key === 'plateNumber' ? value.toUpperCase() : value));
     // Column names come from the fixed list above, never from user input; values are parameters.

@@ -371,6 +371,12 @@ export const PAGE_NUMBER_MAX = 100000;
 export const SEARCH_TEXT_MAX_LENGTH = 100;
 export const SEARCH_TEXT_PATTERN = /^[\p{L}\p{N} .@'_-]*$/u;
 
+// Invisible control characters (NUL, escape codes, ...) are never real typing. Any text field that
+// contains one is refused before it reaches the database or a log. Tab, line feed and carriage
+// return are allowed, because announcements and descriptions may span lines.
+// eslint-disable-next-line no-control-regex
+export const CONTROL_CHAR_PATTERN = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+
 export const SORT_ORDERS = Object.freeze(['asc', 'desc']);
 export const SORT_ORDER_DEFAULT = 'desc';
 
