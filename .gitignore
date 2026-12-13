@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Secrets: never commit these
+# Real staff passwords for `npm run db:staff` (only the .example file is committed)
+staff-accounts*.json
+!staff-accounts.example.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Database dumps and local data (may contain real student records)
+*.sql.gz
+*.dump
+*.sqlite
+*.db
+
+# Test coverage output
+coverage/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Uploaded documents (local storage driver): personal data, never commit
+uploads/
+
+# Vercel CLI project link
+.vercel/
