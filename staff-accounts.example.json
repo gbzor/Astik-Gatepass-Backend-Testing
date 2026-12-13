@@ -1,0 +1,63 @@
+{
+  "admins": [
+    {
+      "firstName": "Admin1",
+      "lastName": "Lastname",
+      "email": "admin1@adnu.edu.ph",
+      "employeeId": "GP-ADMIN-01",
+      "contactNumber": "09170000000",
+      "password": "CHANGE-ME-use-a-12+-char-password"
+    },
+    {
+      "firstName": "Admin2",
+      "lastName": "Lastname",
+      "email": "admin2@adnu.edu.ph",
+      "employeeId": "GP-ADMIN-02",
+      "password": "CHANGE-ME-use-a-12+-char-password"
+    },
+    {
+      "firstName": "Admin3",
+      "lastName": "Lastname",
+      "email": "admin3@adnu.edu.ph",
+      "employeeId": "GP-ADMIN-03",
+      "password": "CHANGE-ME-use-a-12+-char-password"
+    },
+    {
+      "firstName": "Admin4",
+      "lastName": "Lastname",
+      "email": "admin4@adnu.edu.ph",
+      "employeeId": "GP-ADMIN-04",
+      "password": "CHANGE-ME-use-a-12+-char-password"
+    }
+  ],
+  "guards": [
+    {
+      "firstName": "Guard1",
+      "lastName": "Lastname",
+      "email": "guard1@example.com",
+      "employeeId": "GP-GUARD-01",
+      "password": "CHANGE-ME-use-a-12+-char-password"
+    },
+    {
+      "firstName": "Guard2",
+      "lastName": "Lastname",
+      "email": "guard2@example.com",
+      "employeeId": "GP-GUARD-02",
+      "password": "CHANGE-ME-use-a-12+-char-password"
+    },
+    {
+      "firstName": "Guard3",
+      "lastName": "Lastname",
+      "email": "guard3@example.com",
+      "employeeId": "GP-GUARD-03",
+      "password": "CHANGE-ME-use-a-12+-char-password"
+    },
+    {
+      "firstName": "Guard4",
+      "lastName": "Lastname",
+      "email": "guard4@example.com",
+      "employeeId": "GP-GUARD-04",
+      "password": "CHANGE-ME-use-a-12+-char-password"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "astik-gatepass-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "REST API for Astik Gate Pass, the AdNU Campus Sticker Car Parking System",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "test": "node --env-file-if-exists=.env --test --test-concurrency=1",
+    "db:migrate": "node --env-file-if-exists=.env src/db/migrate.js",
+    "db:sample": "node --env-file-if-exists=.env src/db/sample-data.js",
+    "db:staff": "node --env-file-if-exists=.env src/db/staff.js"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.3",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^10.6.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "zod": "^4.6.7"
+  }
+}
