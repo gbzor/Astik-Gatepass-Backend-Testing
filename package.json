@@ -11,7 +11,8 @@
     "test": "node --env-file-if-exists=.env --test --test-concurrency=1",
     "db:migrate": "node --env-file-if-exists=.env src/db/migrate.js",
     "db:sample": "node --env-file-if-exists=.env src/db/sample-data.js",
-    "db:staff": "node --env-file-if-exists=.env src/db/staff.js"
+    "db:staff": "node --env-file-if-exists=.env src/db/staff.js",
+    "notify:test": "node --env-file-if-exists=.env scripts/send-test-notification.js"
   },
   "engines": {
     "node": ">=22.9"

@@ -2,12 +2,15 @@
 // - CONSOLE (default): logs to the terminal for free local development.
 // - TWILIO: sends via Twilio trial/account.
 // - ANDROID_GATEWAY: sends via an Android phone gateway HTTP API.
+// - TEXTBEE: sends through your own Android phone with the free textbee.dev app (SMS_API_KEY).
+//   Optional SMS_FROM = the textbee device ID, to pick one phone if you linked more than one.
 import {
   NOTIFICATION_ERROR_MAX_LENGTH,
   NOTIFICATION_TIMEOUT_MS,
   PH_MOBILE_PATTERN,
   SMS_MAX_LENGTH,
   SMS_PROVIDER,
+  TEXTBEE_SEND_URL,
 } from '../config/constants.js';
 import { env } from '../config/env.js';
 import { maskContacts, maskPhone } from '../utils/mask.js';
@@ -101,6 +104,26 @@ export async function sendSms({ to, message: rawMessage }) {
         if (!res.ok) throw await providerError('Android gateway', res);
         console.log(`[sms:android-gateway] Dispatched SMS to ${maskedTo}`);
         return { success: true, mode: SMS_PROVIDER.ANDROID_GATEWAY };
+      }
+
+      case SMS_PROVIDER.TEXTBEE: {
+        if (!env.sms.apiKey) {
+          console.warn('[sms:textbee] Missing SMS_API_KEY.');
+          return { success: false, error: 'textbee configuration missing' };
+        }
+        const res = await providerFetch(TEXTBEE_SEND_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-api-key': env.sms.apiKey },
+          body: JSON.stringify({
+            recipients: [to],
+            message,
+            ...(env.sms.from && { deviceId: env.sms.from }),
+          }),
+        });
+        if (!res.ok) throw await providerError(SMS_PROVIDER.TEXTBEE, res);
+        // 200 means the phone queued it; the phone then sends it over its SIM.
+        console.log(`[sms:textbee] Queued SMS to ${maskedTo}`);
+        return { success: true, mode: SMS_PROVIDER.TEXTBEE };
       }
 
       default:

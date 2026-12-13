@@ -508,7 +508,12 @@ export const SMS_PROVIDER = Object.freeze({
   CONSOLE: 'console',
   TWILIO: 'twilio',
   ANDROID_GATEWAY: 'android-gateway',
+  TEXTBEE: 'textbee',
 });
+
+// textbee.dev (free plan: 1 Android phone, 50 SMS a day, 300 a month, no credit card). The
+// address is fixed here, so a setting can never point the server at another site.
+export const TEXTBEE_SEND_URL = 'https://api.textbee.dev/api/v1/gateway/send-sms';
 export const SMS_PROVIDERS = Object.freeze(Object.values(SMS_PROVIDER));
 
 // Standard single-segment GSM text character limit.
