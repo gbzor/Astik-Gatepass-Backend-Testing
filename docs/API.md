@@ -606,9 +606,9 @@ students and faculty. Someone else's record, vehicle or history answers `404`, s
 
 ### Campus parking map
 
-The live map of Ateneo de Naga University's parking sections. The frontend draws it with
-**MapLibre GL JS** and **OpenFreeMap** tiles: free and open source, with **no API key, no account and no
-billing** (Google Maps needs a billing account, so it isn't used).
+The live map of Ateneo de Naga University's parking sections. The frontend draws it itself (SVG) from
+**OpenStreetMap** data saved in the app, so it needs **no map service, API key, account or billing** at run
+time (Google Maps needs a billing account, so it isn't used).
 
 | Section | Where | Who may park |
 |---|---|---|
@@ -638,8 +638,7 @@ Everything the map page needs in one call. Counts only: no plates or names, so e
 ```json
 {
   "map": {
-    "styleUrl": "https://tiles.openfreemap.org/styles/liberty",
-    "attribution": "© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors",
+    "attribution": "© OpenStreetMap contributors",
     "name": "Ateneo de Naga University",
     "center": [123.18456, 13.63095],
     "fitBounds": [[123.18308, 13.62913], [123.18604, 13.63277]],
@@ -660,20 +659,14 @@ Everything the map page needs in one call. Counts only: no plates or names, so e
   "updatedAt": "2026-12-02T08:15:00.000Z"
 }
 ```
-- **All coordinates are `[longitude, latitude]`** (GeoJSON and MapLibre order). `boundary` shapes are closed
+- **All coordinates are `[longitude, latitude]`** (GeoJSON order). `boundary` shapes are closed
   (first point = last point), ready for a GeoJSON `Polygon`.
 - `status`: `available`, `almost_full` (80% or more taken), `full`, or `closed` (no active area).
   Suggested colours: green, amber, red, grey. **Always show the number too** ("3 of 15 free"), not colour alone.
-- **Lock the map to the campus** with these settings:
-  ```js
-  const map = new maplibregl.Map({
-    container: 'map', style: m.styleUrl, bounds: m.fitBounds,
-    maxBounds: m.lockBounds, minZoom: m.minZoom, maxZoom: m.maxZoom,
-    dragRotate: false, pitchWithRotate: false, touchPitch: false,
-  });
-  map.touchZoomRotate.disableRotation();
-  ```
-- Keep `attribution` visible on the map (required by OpenFreeMap / OpenStreetMap).
+- `fitBounds` is the campus area the drawing is fitted to, and `boundary` is the campus outline.
+  `lockBounds`, `minZoom`, `maxZoom` and `allowRotation` describe how far a zoomable map may move; the
+  current SVG map doesn't zoom, so it doesn't use them.
+- Keep `attribution` visible on the map (required by the OpenStreetMap licence, ODbL).
 - Section names and descriptions are fixed text, but still show them with `textContent`.
 
 #### `GET /parking/live` 🔒 any signed-in user

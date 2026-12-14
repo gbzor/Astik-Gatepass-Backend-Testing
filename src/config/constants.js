@@ -218,14 +218,14 @@ export const PARKING_AREA_SORT_FIELDS = Object.freeze(['name', 'capacity', 'crea
 export const PARKING_AREA_SORT_DEFAULT = 'name';
 
 // ─── Campus parking map (Ateneo de Naga University) ─────────────────────────────
-// Served to the frontend by GET /api/parking/map. The frontend draws it with MapLibre GL JS and
-// OpenFreeMap tiles: free, open source, no API key and no billing account (Google Maps needs one).
-// Coordinates are [longitude, latitude] (GeoJSON order). Campus outline and gates come from
-// OpenStreetMap (© OpenStreetMap contributors, ODbL); section shapes were drawn by the team.
+// Served to the frontend by GET /api/parking/map. The frontend draws the map itself (SVG) from
+// OpenStreetMap data saved in the app: no map service, API key or billing account at run time
+// (Google Maps needs a billing account). Coordinates are [longitude, latitude] (GeoJSON order).
+// Campus outline and gates come from OpenStreetMap (© OpenStreetMap contributors, ODbL); section
+// shapes were drawn by the team.
 
-// Map tiles and the credit that must stay visible on the map (OpenFreeMap / OpenStreetMap terms).
-export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
-export const MAP_ATTRIBUTION = '© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors';
+// The credit that must stay visible on the map (OpenStreetMap ODbL licence).
+export const MAP_ATTRIBUTION = '© OpenStreetMap contributors';
 
 // Locks the map to the campus: it can't be dragged outside LOCK_BOUNDS or zoomed out past
 // MIN_ZOOM, and rotating/tilting is off. LOCK_BOUNDS is the campus plus a small margin so the

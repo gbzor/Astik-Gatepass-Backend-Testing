@@ -179,8 +179,8 @@ test('map: lock settings, 5 sections with live counts, 3 gates; no personal data
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('cache-control'), 'private, no-store');
   const { map, sections, gates } = res.body;
-  assert.match(map.styleUrl, /^https:\/\/tiles\.openfreemap\.org\//);
-  assert.ok(map.attribution.includes('OpenStreetMap'));
+  assert.equal(map.styleUrl, undefined); // no map tiles: the frontend draws the map itself
+  assert.equal(map.attribution, '© OpenStreetMap contributors');
   assert.equal(map.allowRotation, false);
   assert.ok(map.minZoom >= 16 && map.lockBounds.length === 2);
   assert.deepEqual(sections.map((s) => s.code), ['A', 'B', 'C', 'D', 'E']);
