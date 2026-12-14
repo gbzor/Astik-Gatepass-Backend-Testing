@@ -8,7 +8,6 @@ import {
   CAMPUS_GATES,
   CAMPUS_MAP,
   MAP_ATTRIBUTION,
-  MAP_STYLE_URL,
   PARKING_SECTION_ALMOST_FULL_RATIO,
   PARKING_SECTION_STATUS,
   PARKING_SECTIONS,
@@ -67,7 +66,6 @@ export async function getMap() {
   const counts = await sectionCounts();
   return {
     map: {
-      styleUrl: MAP_STYLE_URL,
       attribution: MAP_ATTRIBUTION,
       ...CAMPUS_MAP,
     },
